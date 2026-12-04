@@ -1,6 +1,6 @@
 # 🎮 게임 자동 출석체크
 
-HoYoLAB(원신, 붕괴 스타레일, 젠레스 존 제로)와 SKPORT(명일방주 엔드필드) 출석체크를 GitHub Actions로 매일 자동 실행하고 디스코드로 결과를 알려주는 스크립트입니다.
+HoYoLAB(원신, 붕괴 스타레일, 젠레스 존 제로, 쁘띠 플래닛)와 SKPORT(명일방주 엔드필드) 출석체크를 GitHub Actions로 매일 자동 실행하고 디스코드로 결과를 알려주는 스크립트입니다.
 
 ### "컴퓨터와 출석체크 앱조차 켜기 귀찮은 사람들을 위한 스크립트"
 
@@ -11,6 +11,7 @@ HoYoLAB(원신, 붕괴 스타레일, 젠레스 존 제로)와 SKPORT(명일방�
 | 원신 (Genshin Impact) | HoYoLAB |
 | 붕괴: 스타레일 (Honkai: Star Rail) | HoYoLAB |
 | 젠레스 존 제로 (Zenless Zone Zero) | HoYoLAB |
+| 쁘띠 플래닛 (Petit Planet) | HoYoLAB |
 | 명일방주: 엔드필드 (Arknights: Endfield) | SKPORT |
 
 ## 📋 사전 준비
@@ -130,6 +131,7 @@ HoYoLAB 출석 기준 시각은 KST 01:00에 초기화되므로 그 이후 시�
 ✅ 원신: 출석 완료
 ✅ 붕괴 스타레일: 출석 완료
 ✅ 젠레스 존 제로: 출석 완료
+✅ 쁘띠 플래닛: 출석 완료
 ✅ 엔드필드: 출석 완료
 ```
 
