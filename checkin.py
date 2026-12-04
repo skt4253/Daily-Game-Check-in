@@ -6,6 +6,7 @@ SK_CRED      = os.environ["SK_CRED"]
 SK_GAME_ROLE = os.environ["SK_GAME_ROLE"]
 SK_TOKEN     = os.environ.get("SK_TOKEN", "")
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK_URL"]
+FORCE_NOTIFY = os.environ.get("FORCE_NOTIFY", "").lower() == "true"
 
 TIMEOUT = 20
 SESSION = requests.Session()  # 같은 호스트 요청 간 연결 재사용
@@ -135,5 +136,10 @@ if __name__ == "__main__":
     KST = timezone(timedelta(hours=9))
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
     msg = f"🎮 일일 출석체크 ({now})\n\n" + "\n".join(results)
-    send_discord(msg)
     print(msg)
+
+    # 하루 여러 번 실행되므로, 전부 '이미 출석함'이면 알림 생략
+    if FORCE_NOTIFY or not all(r.startswith("☑️") for r in results):
+        send_discord(msg)
+    else:
+        print("[INFO] 모두 이미 출석함 → 디스코드 알림 생략")
