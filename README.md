@@ -20,6 +20,10 @@ HoYoLAB(원신, 붕괴 스타레일, 젠레스 존 제로, 쁘띠 플래닛)와 
 - 디스코드 계정 (단순 알림용이라 없어도 무방)
 - 위 게임들의 계정 (하는 게임 계정만)
 
+> 💡 스크립트는 기본적으로 위 5개 게임을 모두 출석 시도합니다. 안 하는 게임은 매일 ❌로 표시되므로 `checkin.py`에서 빼주세요.
+> - HoYoLAB 게임: `HOYO_GAMES` 목록에서 해당 게임 줄 삭제
+> - 엔드필드: 맨 아래 `results.append(sk_checkin())` 줄 삭제
+
 ---
 
 ## 🚀 설치 방법
@@ -104,7 +108,7 @@ repo → **Settings** → **Secrets and variables** → **Actions** → **New re
 | `HOYO_COOKIE` | `ltoken_v2=...; ltuid_v2=...;` 형식 문자열 |
 | `SK_CRED` | SK_OAUTH_CRED_KEY 값 |
 | `SK_GAME_ROLE` | sk-game-role 값 (예: `3_123456_2`) |
-| `SK_TOKEN` | SK_TOKEN_CACHE_KEY 값 (선택사항) |
+| `SK_TOKEN` | SK_TOKEN_CACHE_KEY 값 (선택사항, 비워두면 `SK_CRED`로 자동 발급. 만료돼도 자동 갱신 후 1회 재시도) |
 | `DISCORD_WEBHOOK_URL` | 디스코드 웹훅 URL |
 
 > ⚠️ 값을 붙여넣을 때 앞뒤 따옴표·공백·줄바꿈이 섞이면 인증에 실패합니다. 한 줄로만 입력하세요.
@@ -142,7 +146,9 @@ HoYoLAB 출석 기준 시각은 KST 01:00에 초기화되므로 그 이후 시�
 | `retcode=-100` | `ltoken_v2`가 누락됐거나 만료됨. Step 3 방식으로 재추출 |
 | 비밀번호 변경 후 전부 실패 | 기존 토큰이 모두 무효화됨. 재로그인 후 쿠키 재발급 |
 | 엔드필드 `토큰 갱신 실패` | `SK_CRED` 만료. 재로그인 후 갱신 |
-| 알림이 아예 안 옴 | Actions 로그에서 secret 누락 여부 확인 |
+| 알림이 아예 안 옴 | Actions 로그에 `[WARN] 디스코드 전송 실패`가 있으면 `DISCORD_WEBHOOK_URL` 누락·오류. 웹훅 재발급 후 다시 등록 |
+| `요청 실패 (...)` | 네트워크 오류·타임아웃(20초). 일시적이면 다음 실행에서 자동 해결 |
+| 엔드필드 `실패 (...)` | 괄호 안 응답 확인. `SK_GAME_ROLE` 값이 맞는지 Step 3 방식으로 재확인 |
 
 ## ⚠️ 주의사항
 
